@@ -1,7 +1,7 @@
 # 🐳 Docker & DockerHub — Complete Guide
 
 > A full reference for building, running, managing containers, and working with DockerHub.  
-> Based on a real-world Flask app workflow using `tweakster24/table`.
+> Based on a real-world Flask app workflow using `jh9amn/table`.
 
 ---
 
@@ -149,7 +149,7 @@ docker build --no-cache -t username/imagename .
 
 **Your command:**
 ```bash
-docker build -t tweakster24/table .
+docker build -t jh9amn/table .
 ```
 
 ---
@@ -158,25 +158,25 @@ docker build -t tweakster24/table .
 
 ```bash
 # Run a container (foreground)
-docker run -p 8500:5000 tweakster24/table
+docker run -p 8500:5000 jh9amn/table
 
 # Run in detached/background mode
-docker run -d -p 8500:5000 tweakster24/table
+docker run -d -p 8500:5000 jh9amn/table
 
 # Run with a custom name
-docker run --name myflaskapp -d -p 8500:5000 tweakster24/table
+docker run --name myflaskapp -d -p 8500:5000 jh9amn/table
 
 # Run with environment variables
-docker run -e DEBUG=true -p 8500:5000 tweakster24/table
+docker run -e DEBUG=true -p 8500:5000 jh9amn/table
 
 # Run and auto-remove container after exit
-docker run --rm -p 8500:5000 tweakster24/table
+docker run --rm -p 8500:5000 jh9amn/table
 
 # Run with a mounted volume
-docker run -v $(pwd)/data:/app/data -p 8500:5000 tweakster24/table
+docker run -v $(pwd)/data:/app/data -p 8500:5000 jh9amn/table
 
 # Run interactively (open a shell)
-docker run -it tweakster24/table bash
+docker run -it jh9amn/table bash
 ```
 
 | Flag | Meaning |
@@ -263,16 +263,16 @@ docker stats <container_id>
 docker images
 
 # Detailed image info
-docker inspect tweakster24/table
+docker inspect jh9amn/table
 
 # View image layer history
-docker history tweakster24/table
+docker history jh9amn/table
 
 # Tag an image with a new name or version
-docker tag tweakster24/table tweakster24/table:v2.0
+docker tag jh9amn/table jh9amn/table:v2.0
 
 # Remove an image
-docker rmi tweakster24/table
+docker rmi jh9amn/table
 
 # Remove unused images
 docker image prune
@@ -307,13 +307,13 @@ docker volume prune
 ### Using volumes when running a container
 ```bash
 # Bind mount — link a host folder to a container folder
-docker run -v /host/folder:/container/folder tweakster24/table
+docker run -v /host/folder:/container/folder jh9amn/table
 
 # Named volume
-docker run -v mydata:/app/data tweakster24/table
+docker run -v mydata:/app/data jh9amn/table
 
 # Read-only mount
-docker run -v /host/folder:/container/folder:ro tweakster24/table
+docker run -v /host/folder:/container/folder:ro jh9amn/table
 ```
 
 ---
@@ -322,13 +322,13 @@ docker run -v /host/folder:/container/folder:ro tweakster24/table
 
 ```bash
 # Pass a single variable
-docker run -e SECRET_KEY=abc123 tweakster24/table
+docker run -e SECRET_KEY=abc123 jh9amn/table
 
 # Pass multiple variables
-docker run -e DEBUG=true -e PORT=5000 tweakster24/table
+docker run -e DEBUG=true -e PORT=5000 jh9amn/table
 
 # Load from a .env file
-docker run --env-file .env tweakster24/table
+docker run --env-file .env jh9amn/table
 ```
 
 ### Sample `.env` file
@@ -348,29 +348,29 @@ DockerHub is the default public registry for Docker images.
 ```bash
 docker login
 # or with username directly
-docker login -u tweakster24
+docker login -u jh9amn
 ```
 > You will be prompted for your DockerHub password or access token.
 
 ### Push an image to DockerHub
 ```bash
 # Image name must match: username/repo-name
-docker push tweakster24/table
+docker push jh9amn/table
 
 # Push a specific version tag
-docker push tweakster24/table:v1.0
+docker push jh9amn/table:v1.0
 
 # Push all tags
-docker push tweakster24/table --all-tags
+docker push jh9amn/table --all-tags
 ```
 
 ### Pull an image from DockerHub
 ```bash
 # Pull your own image
-docker pull tweakster24/table
+docker pull jh9amn/table
 
 # Pull a specific version
-docker pull tweakster24/table:v1.0
+docker pull jh9amn/table:v1.0
 
 # Pull an official image (no username prefix)
 docker pull nginx
@@ -401,7 +401,7 @@ docker network ls
 docker network create mynetwork
 
 # Run container on a custom network
-docker run --network mynetwork tweakster24/table
+docker run --network mynetwork jh9amn/table
 
 # Inspect a network
 docker network inspect mynetwork
@@ -446,7 +446,7 @@ docker system df
 
 ## 14. Real-World Workflow — Flask App
 
-This is the exact workflow for your `tweakster24/table` Flask app:
+This is the exact workflow for your `jh9amn/table` Flask app:
 
 ### Step 1 — Write the Dockerfile
 ```dockerfile
@@ -461,18 +461,18 @@ CMD ["python", "app.py"]
 
 ### Step 2 — Build the image
 ```bash
-docker build -t tweakster24/table .
+docker build -t jh9amn/table .
 ```
 
 ### Step 3 — Test locally
 ```bash
-docker run -p 8500:5000 tweakster24/table
+docker run -p 8500:5000 jh9amn/table
 ```
 Open your browser at: `http://localhost:8500`
 
 ### Step 4 — Run in background
 ```bash
-docker run -d --name tableapp -p 8500:5000 tweakster24/table
+docker run -d --name tableapp -p 8500:5000 jh9amn/table
 ```
 
 ### Step 5 — Check logs
@@ -482,18 +482,18 @@ docker logs -f tableapp
 
 ### Step 6 — Login to DockerHub
 ```bash
-docker login -u tweakster24
+docker login -u jh9amn
 ```
 
 ### Step 7 — Push to DockerHub
 ```bash
-docker push tweakster24/table
+docker push jh9amn/table
 ```
 
 ### Step 8 — Pull on any other machine
 ```bash
-docker pull tweakster24/table
-docker run -p 8500:5000 tweakster24/table
+docker pull jh9amn/table
+docker run -p 8500:5000 jh9amn/table
 ```
 
 ---
